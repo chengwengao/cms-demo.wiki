@@ -1,0 +1,20 @@
+对于开发工具刚开始没有安装jetty插件的最好在pom.xml文件中引入jetty插件
+<plugins>
+            <!--此处一定要添加jetty插件-->
+            <plugin>
+                <groupId>org.mortbay.jetty</groupId>
+                <artifactId>jetty-maven-plugin</artifactId>
+                <version>7.1.6.v20100715</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!--此处一定要为编译插件指定相应版本的source和target属性，
+                    否则会报错http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException-->
+                    <source>1.8</source>
+                    <target>1.8</target>
+                    <fork>true</fork>
+                </configuration>
+            </plugin>
+            ......
